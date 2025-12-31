@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2026 🎆</title>
+    <!-- Added Pinyon Script for that extra Royal Luxury feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Pinyon+Script&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            /* Deep Cinematic Background suitable for New Year's Eve */
+            background: radial-gradient(circle at 30% 50%, #1a1a2e 0%, #000000 100%);
+            overflow: hidden;
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            height: 100vh;
+            width: 100vw;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* --- UPDATED ROYAL GREETING OVERLAY STYLE --- */
+        #greeting-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            background: rgba(0,0,0,0.7); /* Darker backdrop for drama */
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .greeting-card {
+            /* Pura Transparent Background */
+            background: transparent;
+            backdrop-filter: none; /* No blur, crystal clear transparency */
+            
+            padding: 40px 20px;
+            
+            /* Elegant Royal Gold Frame */
+            border: 2px solid rgba(255, 215, 0, 1); /* Solid Gold Outer */
+            outline: 1px solid rgba(255, 215, 0, 0.5); /* Delicate Inner Line */
+            outline-offset: -10px; /* Spacing for the inner line */
+            
+            /* Subtle Golden Glow for visibility */
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+            
+            text-align: center;
+            max-width: 90%;
+            width: 380px; 
+            position: relative;
+            animation: royalFloat 6s ease-in-out infinite;
+        }
+
+        /* Ornate Corner Flourishes - Adjusted for Transparent Aesthetic */
+        .greeting-card::before, .greeting-card::after {
+            content: '⚜'; /* Fleur-de-lis for more Royal feel */
+            position: absolute;
+            color: #FFD700;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8); /* Shadow to pop against background */
+        }
+        .greeting-card::before { top: -12px; left: calc(50% - 12px); transform: rotate(0deg); } /* Top Center Ornament */
+        .greeting-card::after { bottom: -12px; left: calc(50% - 12px); transform: rotate(180deg); } /* Bottom Center Ornament */
+
+        .royal-crest {
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 15px;
+            /* Strong shadow for visibility on transparent bg */
+            filter: drop-shadow(0 0 5px rgba(0,0,0,0.8));
+            animation: pulseCrest 3s infinite alternate;
+        }
+
+        .greeting-card h1 {
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            font-size: 1.3rem;
+            margin: 5px 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            /* Removed border bottom, using ornaments instead */
+            text-shadow: 0 2px 4px #000; /* High contrast shadow */
+        }
+
+        .greeting-card .message {
+            font-family: 'Pinyon Script', cursive; 
+            font-size: 3rem; 
+            /* Gold Gradient Text Effect */
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+            /* Filter drop-shadow works better for gradient text than text-shadow */
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.9));
+        }
+
+        .greeting-card .prayer {
+            font-family: 'Cinzel', serif; 
+            font-size: 0.9rem;
+            color: #fff; /* Pure white for contrast */
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 600;
+            text-shadow: 0 2px 4px #000, 0 0 10px rgba(0,0,0,0.5); /* Strong shadow for readability */
+        }
+
+        .click-instruction {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: #000;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 12px 40px;
+            
+            /* Metallic Gold Gradient Button */
+            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            background-size: 200% auto;
+            border-radius: 2px;
+            border: 1px solid #fff;
+            
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: shine 4s linear infinite;
+        }
+
+        .click-instruction:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        @keyframes royalFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes pulseCrest {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.1); opacity: 1; text-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        @media (max-width: 768px) {
+            .greeting-card { padding: 30px 15px; width: 85%; }
+            .royal-crest { font-size: 2.8rem; }
+            .greeting-card h1 { font-size: 1.1rem; }
+            .greeting-card .message { font-size: 2.2rem; }
+            .greeting-card .prayer { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Greeting Overlay with Duaen -->
+    <div id="greeting-overlay">
+        <div class="greeting-card">
+            <div class="royal-crest">♕</div>
+            <h1>Happy New Year 2026</h1>
+            
+            <div class="message">To The Queen</div>
+            
+            <div class="prayer">
+                May Allah Almighty bless your life with<br>
+                endless joy, health, and prosperity.<br>
+                May His blessings be with you always,<br>
+                and may all your dreams come true.
+            </div>
+            
+            <div class="click-instruction">Enter Celebration</div>
+        </div>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="treeCanvas"></canvas>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const config = {
+            groundLevel: 0.88,
+            // Changed tree colors to Green shades
+            treeColors: ['#1b5e20', '#2e7d32', '#388e3c'], 
+            leafColors: ['#F8BBD0', '#F48FB1', '#FF80AB', '#FFCDD2'], // Pink Blossoms
+            flowerColors: ['#FF1744', '#D500F9', '#00E676', '#FFD600', '#2979FF'],
+            swaySpeed: 0.0015,
+            swayAmount: 0.05
+        };
+
+        const canvas = document.getElementById('treeCanvas');
+        const ctx = canvas.getContext('2d');
+        const greetingOverlay = document.getElementById('greeting-overlay');
+        
+        let width, height;
+        let fireflies = [];
+        let stars = [];
+        let meteors = [];
+        let fireworks = [];
+        let explosionParticles = [];
+        let flowers = [];
+        let lanterns = [];
+        let confetti = [];
+        let animals = []; // Array for animals
+        
+        let state = 'waiting'; 
+        let celebrating = false;
+        let celebrationStartTime = 0;
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            
+            initStars();
+            initFlowers();
+        }
+        
+        // --- CLASSES ---
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height * 0.7; 
+                this.size = Math.random() * 1.5;
+                this.baseAlpha = Math.random() * 0.5 + 0.1;
+                this.alpha = this.baseAlpha;
+                this.offset = Math.random() * Math.PI * 2;
+                this.twinkleSpeed = Math.random() * 0.05 + 0.01;
+            }
+            update() {
+                this.alpha = this.baseAlpha + Math.sin(Date.now() * 0.002 + this.offset) * 0.3;
+            }
+            draw() {
+                ctx.globalAlpha = Math.max(0, Math.min(1, this.alpha));
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        class Meteor {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width + 200;
+                this.y = -100;
+                this.length = Math.random() * 80 + 40;
+                this.speed = Math.random() * 4 + 8;
+                this.active = false;
+            }
+            spawn() {
+                this.x = Math.random() * width * 1.5; 
+                this.y = -50;
+                this.active = true;
+                this.color = Math.random() > 0.5 ? "rgba(255, 215, 0," : "rgba(255, 255, 255,"; 
+            }
+            update() {
+                if (!this.active) {
+                    if (Math.random() < 0.01) this.spawn(); 
+                    return;
+                }
+                this.x -= this.speed;
+                this.y += this.speed; 
+                
+                if (this.y > height || this.x < -100) {
+                    this.active = false;
+                }
+            }
+            draw() {
+                if (!this.active) return;
+                const endX = this.x + this.length;
+                const endY = this.y - this.length;
+                
+                const grad = ctx.createLinearGradient(this.x, this.y, endX, endY);
+                grad.addColorStop(0, this.color + " 1)");
+                grad.addColorStop(1, this.color + " 0)");
+                
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+            }
+        }
+
+        class SkyLantern {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = height + 50;
+                this.targetY = -100;
+                // Normal speed
+                this.speed = 1.5 + Math.random() * 1.5;
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = 0.01 + Math.random() * 0.02;
+                this.size = 15 + Math.random() * 10;
+                this.active = true;
+            }
+            update() {
+                this.y -= this.speed;
+                this.wobble += this.wobbleSpeed;
+                this.x += Math.sin(this.wobble) * 0.3;
+                if (this.y < -100) this.active = false;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                
+                // Glow
+                const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, this.size * 2);
+                glow.addColorStop(0, "rgba(255, 200, 50, 0.8)");
+                glow.addColorStop(1, "rgba(255, 100, 0, 0)");
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(0, 0, this.size * 2, 0, Math.PI*2);
+                ctx.fill();
+
+                // Lantern Body
+                ctx.fillStyle = "#FF9800"; // Orange
+                ctx.beginPath();
+                ctx.moveTo(-this.size/2, -this.size/2);
+                ctx.lineTo(this.size/2, -this.size/2);
+                ctx.bezierCurveTo(this.size, 0, this.size*0.8, this.size, 0, this.size*1.2);
+                ctx.bezierCurveTo(-this.size*0.8, this.size, -this.size, 0, -this.size/2, -this.size/2);
+                ctx.fill();
+                
+                // Inner Light
+                ctx.fillStyle = "#FFF9C4";
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size/3, this.size/2, 0, 0, Math.PI*2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+        }
+        
+        // --- GOLDEN CONFETTI CLASS ---
+        class Confetti {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = -20;
+                // Normal speed
+                this.speed = 3 + Math.random() * 4; 
+                this.angle = Math.random() * Math.PI * 2;
+                this.spinSpeed = 0.1 + Math.random() * 0.1; // Faster spin
+                this.size = 2 + Math.random() * 4;
+                this.color = Math.random() > 0.3 ? "#FFD700" : "#FFF"; // Mostly gold
+                this.active = true;
+            }
+            update() {
+                this.y += this.speed;
+                this.angle += this.spinSpeed;
+                this.x += Math.sin(this.angle) * 1;
+                if(this.y > height) this.active = false;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        // --- NEW FLOWER CLASS (Roses, Jasmines & NEON BLUE) ---
+        class Flower {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = height * config.groundLevel + Math.random() * 20; 
+                this.size = 0;
+                this.targetScale = Math.random() * 0.6 + 0.6; // Scale factor
+                this.growthSpeed = 0.02 + Math.random() * 0.02;
+                this.stemHeight = Math.random() * 15 + 8;
+                this.swayOffset = Math.random() * Math.PI * 2;
+                
+                // Probability: 33% Rose, 33% Jasmine, 33% Neon
+                const rand = Math.random();
+                if (rand < 0.33) {
+                    this.type = 'rose';
+                    // Rose colors: Deep Reds to Pinks
+                    const hues = [350, 355, 0, 340, 10]; 
+                    this.hue = hues[Math.floor(Math.random() * hues.length)];
+                } else if (rand < 0.66) {
+                    this.type = 'jasmine';
+                    this.color = '#FFFFFF';
+                } else {
+                    this.type = 'neon'; // NEW TYPE
+                }
+            }
+            update() {
+                if(celebrating && this.size < this.targetScale) {
+                    this.size += this.growthSpeed;
+                }
+            }
+            draw(time) {
+                if(!celebrating && this.size <= 0.01) return;
+
+                const sway = Math.sin(time * 0.003 + this.swayOffset) * 4;
+                
+                // Draw Flower Head
+                ctx.save();
+                
+                if (this.type !== 'neon') {
+                    // Normal Stem for organic flowers
+                    ctx.strokeStyle = "#388E3C"; // Rich green
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.quadraticCurveTo(this.x + sway/2, this.y - this.stemHeight/2, this.x + sway, this.y - this.stemHeight);
+                    ctx.stroke();
+
+                    // Small Leaf on Stem
+                    ctx.fillStyle = "#4CAF50";
+                    ctx.beginPath();
+                    ctx.ellipse(this.x + sway/2 - 3, this.y - this.stemHeight/1.5, 4, 2, Math.PI/6, 0, Math.PI*2);
+                    ctx.fill();
+
+                    // Translate to flower head position
+                    ctx.translate(this.x + sway, this.y - this.stemHeight);
+                    ctx.scale(this.size, this.size);
+                }
+
+                if (this.type === 'jasmine') {
+                    // --- Jasmine: Star-like white petals ---
+                    ctx.fillStyle = "#F5F5F5"; // Off-white
+                    for(let i=0; i<5; i++) {
+                        ctx.rotate((Math.PI * 2) / 5);
+                        ctx.beginPath();
+                        ctx.ellipse(0, -5, 2.5, 6, 0, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+                    // Yellow Center
+                    ctx.fillStyle = "#FFEA00";
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 2.5, 0, Math.PI*2);
+                    ctx.fill();
+
+                } else if (this.type === 'rose') {
+                    // --- Rose: Layered Spirals ---
+                    ctx.fillStyle = `hsl(${this.hue}, 90%, 60%)`;
+                    for(let i=0; i<5; i++) {
+                        ctx.rotate((Math.PI * 2) / 5);
+                        ctx.beginPath();
+                        ctx.arc(0, 4, 4, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+                    
+                    ctx.rotate(Math.PI / 5); // Offset
+                    ctx.fillStyle = `hsl(${this.hue}, 100%, 45%)`;
+                    for(let i=0; i<3; i++) {
+                        ctx.rotate((Math.PI * 2) / 3);
+                        ctx.beginPath();
+                        ctx.arc(0, 3, 3, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+
+                    // Inner Center (Darkest/Bud)
+                    ctx.fillStyle = `hsl(${this.hue}, 100%, 30%)`;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 2.5, 0, Math.PI*2);
+                    ctx.fill();
+
+                } else if (this.type === 'neon') {
+                    // --- NEW NEON BLUE & WHITE FLOWER (Optimized for Speed) ---
+                    
+                    // Custom Stem for Neon
+                    ctx.strokeStyle = "rgba(0, 255, 255, 0.5)";
+                    ctx.lineWidth = 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.quadraticCurveTo(this.x + sway/2, this.y - this.stemHeight/2, this.x + sway, this.y - this.stemHeight);
+                    ctx.stroke();
+
+                    ctx.translate(this.x + sway, this.y - this.stemHeight);
+                    ctx.scale(this.size, this.size);
+
+                    // Pulsing Glow Effect (Optimized: Using Arc instead of heavy ShadowBlur)
+                    const pulse = Math.sin(time * 0.005 + this.swayOffset);
+                    
+                    // Glow Halo
+                    ctx.fillStyle = `rgba(0, 255, 255, ${0.3 + pulse * 0.1})`;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 8 + pulse * 2, 0, Math.PI*2);
+                    ctx.fill();
+
+                    // Petals - Crystal Shape
+                    ctx.fillStyle = "rgba(240, 255, 255, 0.9)"; // Azure White
+                    ctx.strokeStyle = "#00BFFF"; // Deep Sky Blue outline
+                    ctx.lineWidth = 0.5;
+
+                    const petalCount = 8;
+                    for(let i=0; i<petalCount; i++) {
+                        ctx.rotate((Math.PI * 2) / petalCount);
+                        ctx.beginPath();
+                        // Pointy crystal-like petals
+                        ctx.moveTo(0,0);
+                        ctx.quadraticCurveTo(2, -5, 0, -10); // Tip
+                        ctx.quadraticCurveTo(-2, -5, 0, 0); // Base
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+
+                    // Center - Bright White Shining Core
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 2.5, 0, Math.PI*2);
+                    ctx.fill();
+                    
+                    // Extra sparkle dot
+                    if (Math.random() > 0.8) {
+                        ctx.fillStyle = "#00FFFF";
+                        ctx.fillRect((Math.random()-0.5)*15, (Math.random()-0.5)*15, 1.5, 1.5);
+                    }
+                }
+
+                ctx.restore();
+            }
+        }
+
+        // --- NEW BEAUTIFUL ANIMAL CLASS (Spirit Stag) ---
+        class SpiritStag {
+            constructor() {
+                // Randomly start from left or right
+                this.direction = Math.random() > 0.5 ? 1 : -1;
+                this.x = this.direction === 1 ? -150 : width + 150;
+                // Positioned on ground
+                this.y = height * config.groundLevel + 10; 
+                // Slow, majestic walk
+                this.speed = (0.5 + Math.random() * 0.5) * this.direction;
+                this.size = height * 0.0011; // Slightly larger for detail
+                this.frame = 0;
+                this.active = true;
+                this.opacity = 0;
+                // Unique color variation (Ice Blue or Golden)
+                this.colorType = Math.random() > 0.5 ? 'gold' : 'blue';
+            }
+            update() {
+                this.x += this.speed;
+                this.frame += 0.15; // Animation speed
+
+                // Fade In logic
+                if (this.opacity < 1 && (
+                    (this.direction === 1 && this.x < width * 0.2) || 
+                    (this.direction === -1 && this.x > width * 0.8)
+                )) {
+                    this.opacity += 0.01;
+                }
+                // Fade Out logic
+                else if (
+                    (this.direction === 1 && this.x > width * 0.8) || 
+                    (this.direction === -1 && this.x < width * 0.2)
+                ) {
+                    this.opacity -= 0.01;
+                }
+
+                // Remove when fully faded out
+                if (this.opacity <= 0 && (
+                    (this.direction === 1 && this.x > width * 0.5) ||
+                    (this.direction === -1 && this.x < width * 0.5)
+                )) {
+                    this.active = false;
+                }
+                
+                // Kill if off screen
+                if (this.x > width + 200 || this.x < -200) this.active = false;
+            }
+            draw() {
+                if (this.opacity <= 0) return;
+
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.scale(this.direction * this.size, this.size);
+                ctx.globalAlpha = this.opacity;
+                
+                // Glow settings for magical look
+                const glowColor = this.colorType === 'gold' ? 'rgba(255, 215, 0,' : 'rgba(0, 255, 255,';
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.colorType === 'gold' ? '#FFD700' : '#00FFFF';
+                ctx.strokeStyle = glowColor + ' 0.9)';
+                ctx.fillStyle = glowColor + ' 0.15)';
+                ctx.lineWidth = 1.2;
+                
+                const legMov = Math.sin(this.frame) * 15;
+
+                // --- Drawing the Stag ---
+                
+                // Back Leg Left
+                ctx.beginPath();
+                ctx.moveTo(-35, -45); 
+                ctx.quadraticCurveTo(-40 + legMov, -20, -40 + legMov, 0);
+                ctx.stroke();
+
+                // Front Leg Left
+                ctx.beginPath();
+                ctx.moveTo(35, -50); 
+                ctx.quadraticCurveTo(35 - legMov, -25, 35 - legMov, 0);
+                ctx.stroke();
+
+                // Body
+                ctx.beginPath();
+                ctx.moveTo(-35, -45);
+                ctx.quadraticCurveTo(-10, -35, 35, -50); // Belly
+                ctx.lineTo(35, -70); // Chest
+                ctx.quadraticCurveTo(0, -60, -35, -60); // Back
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Back Leg Right (Offset phase)
+                ctx.beginPath();
+                ctx.moveTo(-25, -45); 
+                ctx.quadraticCurveTo(-30 - legMov, -20, -30 - legMov, 0);
+                ctx.stroke();
+
+                // Front Leg Right
+                ctx.beginPath();
+                ctx.moveTo(45, -50); 
+                ctx.quadraticCurveTo(45 + legMov, -25, 45 + legMov, 0);
+                ctx.stroke();
+
+                // Neck & Head
+                ctx.beginPath();
+                ctx.moveTo(35, -70);
+                ctx.quadraticCurveTo(40, -90, 45, -110); 
+                ctx.lineTo(55, -110); 
+                ctx.quadraticCurveTo(55, -90, 45, -55); 
+                ctx.fill();
+                ctx.stroke();
+
+                // Head details
+                ctx.beginPath();
+                ctx.moveTo(45, -110);
+                ctx.lineTo(60, -105); // Snout
+                ctx.lineTo(62, -100); 
+                ctx.lineTo(55, -95);  
+                ctx.lineTo(48, -100); 
+                ctx.fill();
+                ctx.stroke();
+
+                // Antlers (Majestic & Glowing)
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(50, -110);
+                // Branch 1
+                ctx.bezierCurveTo(45, -130, 20, -140, 25, -160);
+                ctx.moveTo(35, -135); ctx.lineTo(30, -150);
+                // Branch 2
+                ctx.moveTo(52, -110);
+                ctx.bezierCurveTo(55, -140, 70, -150, 65, -170);
+                ctx.moveTo(60, -135); ctx.lineTo(75, -145);
+                ctx.stroke();
+                
+                // Magical sparkles around antlers
+                if(Math.random() > 0.8) {
+                   ctx.fillStyle = "#FFF";
+                   ctx.fillRect(25 + Math.random()*40, -170 + Math.random()*40, 1.5, 1.5);
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function initFlowers() {
+            flowers = [];
+            for(let i=0; i<90; i++) { 
+                flowers.push(new Flower());
+            }
+        }
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = height;
+                this.targetY = height * 0.1 + Math.random() * (height * 0.4); 
+                // Normal Launch speed
+                this.speed = 10 + Math.random() * 5; 
+                this.angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.3;
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+                // Brighter colors
+                this.hue = Math.floor(Math.random() * 360);
+                this.brightness = 50 + Math.random() * 20;
+                this.active = true;
+                this.trail = [];
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.15; // Normal gravity
+                
+                // Add trail
+                if (Math.random() > 0.5) {
+                    this.trail.push({x: this.x, y: this.y, alpha: 1});
+                }
+                
+                if (this.vy >= 0 || this.y <= this.targetY) {
+                    this.active = false;
+                    createExplosion(this.x, this.y, this.hue);
+                }
+            }
+            draw() {
+                // Draw trail
+                for(let t of this.trail) {
+                    ctx.fillStyle = `hsla(${this.hue}, 100%, 70%, ${t.alpha})`;
+                    ctx.fillRect(t.x, t.y, 2, 2);
+                    t.alpha -= 0.15;
+                }
+                // Main rocket
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 70%)`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        class ExplosionParticle {
+            constructor(x, y, hue) {
+                this.x = x;
+                this.y = y;
+                this.hue = hue;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.life = 1;
+                this.decay = Math.random() * 0.015 + 0.005; // Longer life
+                this.gravity = 0.05;
+                this.flicker = Math.random() > 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.vx *= 0.95; // Friction
+                this.vy *= 0.95;
+                this.life -= this.decay;
+            }
+            draw() {
+                ctx.globalAlpha = Math.max(0, this.life);
+                if (this.flicker && Math.random() > 0.8) {
+                    ctx.fillStyle = "#fff";
+                } else {
+                    ctx.fillStyle = `hsl(${this.hue}, 100%, 60%)`;
+                }
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function createExplosion(x, y, hue) {
+            const particleCount = 60 + Math.random() * 40; // More particles
+            for (let i = 0; i < particleCount; i++) {
+                explosionParticles.push(new ExplosionParticle(x, y, hue));
+            }
+        }
+
+        function initStars() {
+            stars = [];
+            for(let i=0; i<200; i++) stars.push(new Star());
+            meteors = [];
+            for(let i=0; i<5; i++) meteors.push(new Meteor());
+        }
+        
+        function drawMoon() {
+            const moonX = width * 0.15; 
+            const moonY = height * 0.15;
+            
+            const glow = ctx.createRadialGradient(moonX, moonY, 20, moonX, moonY, 150);
+            glow.addColorStop(0, "rgba(255, 255, 240, 0.2)");
+            glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+            
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 150, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#fffff0"; 
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 40, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawKing() {
+            // Position: Standing next to Queen (Center-Left)
+            const kx = width * 0.46; 
+            const ky = height * config.groundLevel + 5;
+            const s = height * 0.00175; // Increased scale for King height
+
+            const t = Date.now() * 0.003; 
+            const wind = Math.sin(t) * 5; 
+            const breath = Math.sin(t * 0.5) * 1; 
+
+            ctx.save();
+            ctx.translate(kx, ky);
+            ctx.scale(s, s); 
+
+            // --- 1. Legs/Boots ---
+            ctx.fillStyle = "#1a1a1a";
+            ctx.fillRect(-12, -80, 10, 85); 
+            ctx.fillRect(2, -80, 10, 85);   
+
+            ctx.fillStyle = "#050505";
+            ctx.beginPath();
+            ctx.rect(-13, -5, 12, 15);
+            ctx.rect(1, -5, 12, 15);
+            ctx.fill();
+
+            // --- 2. Royal Cape (Back View) ---
+            const capeGrad = ctx.createLinearGradient(-30, -160, 30, 0);
+            capeGrad.addColorStop(0, "#5e0a0a"); 
+            capeGrad.addColorStop(0.5, "#8a1c1c"); 
+            capeGrad.addColorStop(1, "#5e0a0a"); 
+
+            ctx.fillStyle = capeGrad;
+            ctx.beginPath();
+            ctx.moveTo(-24, -150 + breath);
+            ctx.lineTo(24, -150 + breath);
+            ctx.bezierCurveTo(50 + wind, -50, 45 + wind, 10, 35 + wind, 10); 
+            ctx.lineTo(-35 + wind, 10); 
+            ctx.bezierCurveTo(-45 + wind, 10, -50 + wind, -50, -24, -150 + breath); 
+            ctx.fill();
+
+            ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+            ctx.beginPath();
+            ctx.moveTo(0, -150 + breath);
+            ctx.lineTo(-5 + wind, 10);
+            ctx.lineTo(5 + wind, 10);
+            ctx.fill();
+
+            // --- 3. Ermine Fur Collar ---
+            ctx.fillStyle = "#F5F5F5";
+            ctx.beginPath();
+            ctx.moveTo(-24, -150 + breath);
+            ctx.lineTo(24, -150 + breath);
+            ctx.quadraticCurveTo(28, -135 + breath, 0, -125 + breath); 
+            ctx.quadraticCurveTo(-28, -135 + breath, -24, -150 + breath);
+            ctx.fill();
+
+            ctx.fillStyle = "#222";
+            ctx.beginPath();
+            ctx.arc(-12, -140 + breath, 1, 0, Math.PI*2);
+            ctx.arc(12, -140 + breath, 1, 0, Math.PI*2);
+            ctx.arc(0, -135 + breath, 1, 0, Math.PI*2);
+            ctx.fill();
+
+            // --- 4. Head (Back) ---
+            ctx.fillStyle = "#ffe0bd"; 
+            ctx.fillRect(-4, -160 + breath, 8, 12);
+
+            ctx.fillStyle = "#2c1b18";
+            ctx.beginPath();
+            ctx.arc(0, -172 + breath, 10, 0, Math.PI*2);
+            ctx.fill();
+            
+            ctx.strokeStyle = "rgba(255,255,255,0.05)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(0, -172 + breath, 9, 3, 6.4);
+            ctx.stroke();
+
+            // --- 5. Aesthetic Royal Crown (Updated) ---
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = "rgba(255, 215, 0, 0.6)";
+            
+            // 1. Velvet Cap (Voluminous & Textured)
+            const velvetGrad = ctx.createRadialGradient(0, -200 + breath, 5, 0, -200 + breath, 20);
+            velvetGrad.addColorStop(0, "#D32F2F"); // Bright red center
+            velvetGrad.addColorStop(1, "#800000"); // Dark red edges
+            ctx.fillStyle = velvetGrad;
+            ctx.beginPath();
+            ctx.arc(0, -195 + breath, 14, Math.PI, 0); // Top dome
+            ctx.lineTo(13, -182 + breath);
+            ctx.lineTo(-13, -182 + breath);
+            ctx.fill();
+
+            // 2. Gold Base Band (Rich & Jeweled)
+            const bandGrad = ctx.createLinearGradient(-15, 0, 15, 0);
+            bandGrad.addColorStop(0, "#DAA520");
+            bandGrad.addColorStop(0.5, "#FFD700");
+            bandGrad.addColorStop(1, "#DAA520");
+            ctx.fillStyle = bandGrad;
+            ctx.fillRect(-14, -184 + breath, 28, 8);
+            
+            // Base Borders (Rim)
+            ctx.strokeStyle = "#B8860B";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(-14, -184 + breath, 28, 8);
+
+            // 3. Arches (Pearls & Gold)
+            ctx.strokeStyle = "#FFD700";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            // Left to Right Arch
+            ctx.moveTo(-14, -184 + breath);
+            ctx.quadraticCurveTo(0, -230 + breath, 14, -184 + breath);
+            ctx.stroke();
+            
+            // Pearl Details on Arches (White dots)
+            ctx.fillStyle = "#FFF";
+            for(let t=0; t<=1; t+=0.1) {
+                // Approximate quadratic bezier point
+                const px = (1-t)*(1-t)*(-14) + 2*(1-t)*t*(0) + t*t*(14);
+                const py = (1-t)*(1-t)*(-184) + 2*(1-t)*t*(-230) + t*t*(-184);
+                ctx.beginPath(); ctx.arc(px, py + breath, 1, 0, Math.PI*2); ctx.fill();
+            }
+
+            // Central Vertical Arch (Front)
+            ctx.beginPath();
+            ctx.moveTo(0, -184 + breath);
+            ctx.lineTo(0, -215 + breath);
+            ctx.stroke();
+
+            // 4. Monde (Orb on top)
+            ctx.fillStyle = "#FFD700";
+            ctx.beginPath(); ctx.arc(0, -215 + breath, 3, 0, Math.PI*2); ctx.fill();
+
+            // 5. Cross Pattée (Top)
+            ctx.fillStyle = "#FFD700";
+            ctx.beginPath();
+            ctx.moveTo(0, -218 + breath);
+            ctx.lineTo(-3, -221 + breath); // Left arm
+            ctx.lineTo(3, -221 + breath);  // Right arm
+            ctx.lineTo(0, -218 + breath);
+            ctx.lineTo(0, -226 + breath);  // Top
+            ctx.fill();
+            // Center Gem of Cross
+            ctx.fillStyle = "#FFF"; // Diamond
+            ctx.beginPath(); ctx.arc(0, -221 + breath, 1, 0, Math.PI*2); ctx.fill();
+
+            // 6. Base Jewels (Alternating)
+            // Center Ruby (Square cut)
+            ctx.shadowColor = "rgba(255, 0, 0, 0.8)";
+            ctx.fillStyle = "#8B0000"; ctx.fillRect(-3, -182 + breath, 6, 4);
+            ctx.fillStyle = "#FF0000"; ctx.fillRect(-2, -181 + breath, 4, 2); // Glint
+
+            // Side Emeralds
+            ctx.shadowColor = "rgba(0, 255, 0, 0.8)";
+            ctx.fillStyle = "#006400"; 
+            ctx.beginPath(); ctx.arc(-9, -180 + breath, 2, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(9, -180 + breath, 2, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#00FF00"; // Glint
+            ctx.beginPath(); ctx.arc(-9, -180 + breath, 1, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(9, -180 + breath, 1, 0, Math.PI*2); ctx.fill();
+
+            ctx.shadowBlur = 0;
+
+            ctx.restore();
+        }
+
+        function drawQueen() {
+            // Position: Standing next to King (Center-Right)
+            const qx = width * 0.54; 
+            const qy = height * config.groundLevel + 5; 
+            const s = height * 0.0016; 
+
+            const t = Date.now() * 0.003; 
+            const wind = Math.sin(t) * 5; 
+            const breath = Math.sin(t * 0.5) * 1; 
+
+            ctx.save();
+            ctx.translate(qx, qy);
+            ctx.scale(s, s);
+
+            // --- 1. Ambient Magical Aura ---
+            const aura = ctx.createRadialGradient(0, -100, 0, 0, -100, 90);
+            aura.addColorStop(0, "rgba(255, 215, 0, 0.1)"); // Gold aura
+            aura.addColorStop(1, "rgba(255, 255, 255, 0)");
+            ctx.fillStyle = aura;
+            ctx.beginPath();
+            if (ctx.ellipse) {
+                ctx.ellipse(0, -90, 50, 100, 0, 0, Math.PI*2);
+            } else {
+                ctx.arc(0, -90, 50, 0, Math.PI*2);
+            }
+            ctx.fill();
+
+            // --- 2. The Royal Luxury Gown ---
+            
+            // -- Back Layer (Cape/Train) --
+            ctx.fillStyle = "#2c003e"; 
+            ctx.beginPath();
+            ctx.moveTo(-15, -150 + breath);
+            ctx.bezierCurveTo(-60 - wind, -120, -90 - wind*1.5, 0, -80 - wind*2, 10);
+            ctx.lineTo(80, 10); 
+            ctx.bezierCurveTo(40, -50, 20, -120, 15, -150 + breath);
+            ctx.fill();
+
+            // -- Main Skirt --
+            const skirtGrad = ctx.createLinearGradient(-40, -160, 40, 0);
+            skirtGrad.addColorStop(0, "#4A148C"); 
+            skirtGrad.addColorStop(0.5, "#7B1FA2"); 
+            skirtGrad.addColorStop(1, "#4A148C"); 
+
+            ctx.fillStyle = skirtGrad;
+            ctx.beginPath();
+            ctx.moveTo(-12, -125);
+            ctx.lineTo(12, -125);
+            ctx.bezierCurveTo(65, -80, 85, -10, 75 + wind*0.2, 10);
+            ctx.lineTo(-75 - wind, 10);
+            ctx.bezierCurveTo(-95 - wind, -10, -65, -80, -12, -125);
+            ctx.fill();
+
+            // -- Gold Front Panel --
+            ctx.fillStyle = "rgba(255, 215, 0, 0.15)"; 
+            ctx.beginPath();
+            ctx.moveTo(-8, -125);
+            ctx.lineTo(8, -125);
+            ctx.lineTo(25 + wind*0.1, 10);
+            ctx.lineTo(-25 - wind*0.1, 10);
+            ctx.fill();
+            
+            ctx.strokeStyle = "rgba(255, 215, 0, 0.3)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, -125);
+            ctx.lineTo(0, 10);
+            ctx.stroke();
+
+            // -- Bodice --
+            ctx.fillStyle = "#310c61"; 
+            ctx.beginPath();
+            ctx.moveTo(-13, -155 + breath);
+            ctx.lineTo(13, -155 + breath); 
+            ctx.lineTo(12, -125);   
+            ctx.lineTo(0, -118);    
+            ctx.lineTo(-12, -125); 
+            ctx.fill();
+
+            ctx.strokeStyle = "#FFD700";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(-13, -155 + breath);
+            ctx.lineTo(0, -125);
+            ctx.lineTo(13, -155 + breath);
+            ctx.stroke();
+            
+            // -- Sleeves --
+            ctx.fillStyle = "rgba(255, 255, 255, 0.1)"; 
+            ctx.beginPath();
+            ctx.moveTo(-13, -155 + breath);
+            ctx.bezierCurveTo(-35 - wind, -130 + breath, -40 - wind, -100 + breath, -20 - wind*0.5, -110);
+            ctx.lineTo(-13, -135);
+            ctx.fill();
+
+            // --- 3. Jewels & Sparkles ---
+            ctx.fillStyle = "#FFD700"; 
+            ctx.beginPath(); ctx.arc(0, -125, 2, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(-5, -124, 1.5, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(5, -124, 1.5, 0, Math.PI*2); ctx.fill();
+
+            ctx.fillStyle = "rgba(255, 255, 255, 0.9)"; 
+            for(let i=0; i<8; i++) {
+                const dx = (Math.sin(i*2 + t)*2 - 0.5) * 40;
+                const dy = (Math.cos(i*1.5 + t)*2 + 60) * -1;
+                if(dy > -120 && dy < -10) { 
+                    ctx.beginPath();
+                    ctx.arc(dx, dy, Math.random() * 1.2, 0, Math.PI*2);
+                    ctx.fill();
+                }
+            }
+
+            // --- 4. Hair (The Ponytail) ---
+            ctx.fillStyle = "#1a0f0f";
+            ctx.beginPath();
+            ctx.moveTo(-10, -162 + breath); 
+            ctx.bezierCurveTo(
+                -28, -155 + breath, 
+                -35, -120 + breath, 
+                -22, -100 + breath + (wind * 0.2) 
+            ); 
+            ctx.bezierCurveTo(
+                -8, -120 + breath, 
+                -2, -150 + breath, 
+                -6, -160 + breath
+            );
+            ctx.fill();
+
+            // --- 5. Head & Face ---
+            ctx.fillStyle = "#ffe0bd"; 
+            ctx.fillRect(-2.5, -160 + breath, 5, 9); 
+
+            ctx.beginPath();
+            ctx.moveTo(-9, -176 + breath); 
+            ctx.quadraticCurveTo(-9, -165 + breath, -1, -158 + breath); 
+            ctx.quadraticCurveTo(9, -165 + breath, 9, -176 + breath); 
+            ctx.lineTo(-9, -176 + breath);
+            ctx.fill();
+
+            // Eyes
+            ctx.fillStyle = "#000"; 
+            ctx.beginPath();
+            ctx.arc(-3, -169 + breath, 1, 0, Math.PI*2); 
+            ctx.arc(3, -169 + breath, 1, 0, Math.PI*2);
+            ctx.fill();
+
+            // --- 6. Hair (Front) ---
+            ctx.fillStyle = "#1a0f0f";
+            ctx.beginPath();
+            ctx.arc(0, -176 + breath, 13.5, Math.PI, 0); 
+            ctx.bezierCurveTo(14, -170 + breath, 10, -155 + breath, 4, -152 + breath);
+            ctx.lineTo(-6, -152 + breath);
+            ctx.bezierCurveTo(-16, -158 + breath, -16, -172 + breath, -13.5, -176 + breath);
+            ctx.fill();
+
+            ctx.fillStyle = "#FFD700";
+            ctx.beginPath();
+            if (ctx.ellipse) {
+                 ctx.ellipse(-11, -161 + breath, 3, 5, -0.3, 0, Math.PI * 2);
+            } else {
+                 ctx.arc(-11, -161 + breath, 4, 0, Math.PI * 2);
+            }
+            ctx.fill();
+
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, -188 + breath);
+            ctx.quadraticCurveTo(-5, -185 + breath, -10, -165 + breath); 
+            ctx.stroke();
+
+            ctx.fillStyle = "#F06292"; 
+            ctx.beginPath();
+            ctx.arc(-11, -161 + breath, 2, 0, Math.PI*2);
+            ctx.fill();
+
+            // --- 7. Crown ---
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = "rgba(255, 215, 0, 0.8)";
+            ctx.strokeStyle = "#ffd700"; 
+            ctx.lineWidth = 1.2;
+            ctx.fillStyle = "rgba(255, 223, 0, 0.4)"; 
+            
+            ctx.beginPath();
+            ctx.moveTo(-11, -186 + breath);
+            ctx.lineTo(-7, -198 + breath); 
+            ctx.lineTo(-4, -190 + breath); 
+            ctx.lineTo(0, -202 + breath);  
+            ctx.lineTo(4, -190 + breath);  
+            ctx.lineTo(7, -198 + breath);  
+            ctx.lineTo(11, -186 + breath);
+            ctx.quadraticCurveTo(0, -182 + breath, -11, -186 + breath);
+            ctx.stroke();
+            ctx.fill();
+            ctx.shadowBlur = 0; 
+            
+            ctx.restore();
+        }
+
+        function handleInteraction(e) {
+            if (state !== 'waiting') return;
+            e.preventDefault();
+            
+            state = 'active';
+            celebrating = true;
+            celebrationStartTime = Date.now();
+            
+            // Hide overlay
+            greetingOverlay.style.opacity = '0';
+            greetingOverlay.style.visibility = 'hidden';
+
+            initFireflies();
+        }
+
+        canvas.addEventListener('mousedown', handleInteraction);
+        canvas.addEventListener('touchstart', handleInteraction, {passive: false});
+        // Also allow clicking on the overlay itself to start
+        greetingOverlay.addEventListener('mousedown', handleInteraction);
+        greetingOverlay.addEventListener('touchstart', handleInteraction, {passive: false});
+
+        function drawGround() {
+            ctx.fillStyle = "#0a0a12"; 
+            ctx.beginPath();
+            ctx.moveTo(0, height);
+            ctx.lineTo(0, height * config.groundLevel + 10);
+            ctx.bezierCurveTo(
+                width * 0.4, height * config.groundLevel + 20, 
+                width * 0.7, height * config.groundLevel - 30, 
+                width, height * config.groundLevel
+            );
+            ctx.lineTo(width, height);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        class Firefly {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5; 
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2;
+                this.alpha = Math.random();
+                this.color = Math.random() > 0.5 ? '#FFD700' : '#FFF'; 
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if(this.x < 0) this.x = width; if(this.x > width) this.x = 0;
+                if(this.y < 0) this.y = height; if(this.y > height) this.y = 0;
+                this.alpha = 0.5 + Math.sin(Date.now() * 0.005 + this.x) * 0.5;
+            }
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function initFireflies() {
+            for(let i=0; i<40; i++) fireflies.push(new Firefly());
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        
+        function animate() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+            ctx.fillRect(0, 0, width, height);
+            
+            stars.forEach(s => { s.update(); s.draw(); });
+            meteors.forEach(m => { m.update(); m.draw(); });
+            
+            drawMoon();
+
+            fireflies.forEach(f => { f.update(); f.draw(); });
+
+            if (celebrating) {
+                const elapsed = Date.now() - celebrationStartTime;
+                
+                // Fireworks & Confetti Phase (Extended to 10 seconds)
+                if (elapsed < 10000) {
+                     // Spawn Fireworks
+                     if (Math.random() < 0.05) fireworks.push(new Firework()); 
+                     // Spawn Confetti
+                     if (Math.random() < 0.3) confetti.push(new Confetti());
+                } 
+                // Lanterns & Animals Phase (After 8 seconds overlaps)
+                else {
+                    // Spawn Lanterns
+                    if (Math.random() < 0.015) lanterns.push(new SkyLantern());
+                }
+                
+                // Spawn Animals (Starting after 8 seconds)
+                if (elapsed > 8000) {
+                     // Max 3 animals on screen, rare spawn chance
+                     if (animals.length < 3 && Math.random() < 0.005) {
+                         animals.push(new SpiritStag());
+                     }
+                }
+            }
+
+            // Update & Draw Objects (Existing objects continue to animate until done)
+            for (let i = lanterns.length - 1; i >= 0; i--) {
+                lanterns[i].update();
+                lanterns[i].draw();
+                if (!lanterns[i].active) lanterns.splice(i, 1);
+            }
+
+            for (let i = animals.length - 1; i >= 0; i--) {
+                animals[i].update();
+                animals[i].draw();
+                if (!animals[i].active) animals.splice(i, 1);
+            }
+
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                confetti[i].update();
+                confetti[i].draw();
+                if (!confetti[i].active) confetti.splice(i, 1);
+            }
+
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update();
+                fireworks[i].draw();
+                if (!fireworks[i].active) fireworks.splice(i, 1);
+            }
+
+            for (let i = explosionParticles.length - 1; i >= 0; i--) {
+                explosionParticles[i].update();
+                explosionParticles[i].draw();
+                if (explosionParticles[i].life <= 0) explosionParticles.splice(i, 1);
+            }
+
+            drawGround();
+            
+            const now = Date.now();
+            flowers.forEach(f => { f.update(); f.draw(now); });
+
+            drawKing(); 
+            drawQueen(); 
+
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+    </script>
+</body>
+</html>
